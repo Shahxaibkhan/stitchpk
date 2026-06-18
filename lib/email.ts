@@ -1,7 +1,5 @@
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export interface QuoteFormData {
   name: string;
   email: string;
@@ -14,6 +12,7 @@ export interface QuoteFormData {
 }
 
 export async function sendQuoteNotification(data: QuoteFormData) {
+  const resend = new Resend(process.env.RESEND_API_KEY);
   const { name, email, brandName, social, productType, quantity, shipTo, message } = data;
 
   const html = `
