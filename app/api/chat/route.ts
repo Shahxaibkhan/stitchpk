@@ -1,34 +1,47 @@
 import { NextRequest, NextResponse } from 'next/server';
-import https from 'https';
 import { CHAT_SYSTEM_PROMPT } from '@/lib/gemini';
 
-// On corporate networks, SSL inspection proxies use self-signed certs that
-// Node.js rejects. In development we disable verification; Vercel/production
-// has clean network paths so this flag is never set there.
-const agent = new https.Agent({
-  rejectUnauthorized: process.env.NODE_ENV === 'production',
-});
+export const runtime = 'nodejs';
 
-function httpsPost(url: string, body: string): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const parsed = new URL(url);
-    const options: https.RequestOptions = {
-      hostname: parsed.hostname,
-      path: parsed.pathname + parsed.search,
+const GEMINI_URL = (key: string) =>
+  `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-lite:generateContent?key=${key}`;
+
+async function callGemini(apiKey: string, payload: string): Promise<string> {
+  if (process.env.NODE_ENV === 'production') {
+    // Vercel: clean network, use native fetch
+    const res = await fetch(GEMINI_URL(apiKey), {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Content-Length': Buffer.byteLength(body),
-      },
-      agent,
-    };
-    const req = https.request(options, (res) => {
-      let data = '';
-      res.on('data', (chunk) => (data += chunk));
-      res.on('end', () => resolve(data));
+      headers: { 'Content-Type': 'application/json' },
+      body: payload,
     });
+    return res.text();
+  }
+
+  // Local dev: corporate SSL proxy — use https module with rejectUnauthorized: false
+  const https = await import('https');
+  const agent = new https.Agent({ rejectUnauthorized: false });
+  const url = new URL(GEMINI_URL(apiKey));
+
+  return new Promise((resolve, reject) => {
+    const req = https.request(
+      {
+        hostname: url.hostname,
+        path: url.pathname + url.search,
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(payload),
+        },
+        agent,
+      },
+      (res) => {
+        let data = '';
+        res.on('data', (c) => (data += c));
+        res.on('end', () => resolve(data));
+      }
+    );
     req.on('error', reject);
-    req.write(body);
+    req.write(payload);
     req.end();
   });
 }
@@ -67,8 +80,7 @@ export async function POST(req: NextRequest) {
       generationConfig: { maxOutputTokens: 500, temperature: 0.7 },
     });
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-lite:generateContent?key=${apiKey}`;
-    const raw = await httpsPost(url, payload);
+    const raw = await callGemini(apiKey, payload);
     const json = JSON.parse(raw);
 
     if (json.error) {
@@ -78,7 +90,7 @@ export async function POST(req: NextRequest) {
 
     const content =
       json.candidates?.[0]?.content?.parts?.[0]?.text ??
-      "Sorry, I couldn't generate a response. Please WhatsApp us directly at +92 343 499 4409.";
+      "Sorry, I couldn't generate a response. Please WhatsApp us at +92 343 499 4409.";
 
     return NextResponse.json({ content });
   } catch (error) {
