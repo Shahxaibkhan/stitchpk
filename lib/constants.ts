@@ -137,44 +137,44 @@ export const SERVICES = [
 
 export const FAQS = [
   {
-    question: 'Is it safe to pay a manufacturer in Pakistan?',
+    question: 'Is it safe to pay?',
     answer:
-      'Yes. We work with Western brands regularly via Wise, PayPal, and SWIFT wire. Our 50/50 payment structure (deposit + before shipment) protects you — you never pay in full before receiving your goods. We provide full proforma invoices and production updates throughout.',
+      'Yes. You can pay via Wise, PayPal, or SWIFT wire — whichever you prefer. We use a milestone payment structure: 50% non-refundable deposit to confirm your order and begin production, and the remaining 50% only after you have approved your pre-shipment QC photos and report. Your goods do not ship until full payment is received — meaning you always see proof of finished product before releasing final payment. We provide a full proforma invoice before any payment and send production updates throughout.',
   },
   {
     question: 'Can I get a sample before committing to bulk?',
     answer:
-      'Always. We produce a pre-production physical sample before any bulk order. Sample cost is $150–250 depending on complexity, and this is fully credited toward your bulk order.',
+      'Always. We produce a physical pre-production sample before any bulk order begins. Sample cost varies by complexity and is quoted upfront — it is fully credited toward your bulk order. You approve fit, fabric, labels, and finish before we touch a single unit of bulk production.',
   },
   {
     question: 'What fabrics can you work with?',
     answer:
-      '180–260 GSM ring-spun cotton, pima cotton, CVC blends, French terry, and heavyweight fleece. We can match specific GSM requirements and Pantone colors for custom fabric dyeing.',
+      'We work with 180–260 GSM ring-spun cotton, pima cotton, CVC blends, French terry, and heavyweight fleece. We can match specific GSM requirements and Pantone colors for custom fabric dyeing. Not sure what you need? Tell us your product type and price point and we will recommend the right fabric for you.',
   },
   {
     question: 'How long does production take?',
     answer:
-      'Sampling takes 7–10 days. Bulk production is 18–25 days after sample approval, depending on quantity and complexity. We\'ll give you an exact timeline when you request a quote.',
+      'Sampling takes 7–10 days. Bulk production is 18–25 days after sample approval, depending on quantity and complexity. First time orders may take slightly longer as specifications are being set up. Repeat orders are faster. We provide an exact timeline with every quote.',
   },
   {
     question: 'How do you ship and what does it cost?',
     answer:
-      'We offer air freight (5–10 business days, ~$4–6/kg) and sea freight (25–45 days, much lower cost for large volumes). Shipping is quoted separately from FOB pricing.',
+      'All our prices are FOB Karachi — meaning shipping is quoted separately based on your location and order size. We offer air freight (5–10 business days, approximately $4–6 per kg) and sea freight (25–45 days, significantly lower cost for larger volumes). We coordinate with trusted freight forwarders and handle all export documentation from Pakistan. You handle import customs on your end — we can recommend customs brokers in your country if needed.',
   },
   {
     question: 'What happens if quality is not right?',
     answer:
-      'We conduct AQL inspection on every order. If issues slip through to delivery, we offer a replacement production run at cost or partial credit. Our QC process makes this rare — you\'ll receive a photo report before goods ship.',
+      'We conduct a full AQL inspection on every order before shipment, with photo and video documentation shared with you for approval. You approve the QC report before final payment and before anything ships. If any issue slips through to delivery, we offer a replacement production run at cost or a partial credit depending on the situation. Our pre-shipment QC process makes this rare.',
   },
   {
     question: 'Can I order multiple styles in one order?',
     answer:
-      'Yes. MOQ is 50 units per style per color. So 2 styles × 2 colors = 4 runs of 50 minimum. Combining into one shipment saves freight costs.',
+      'Yes. MOQ is 50 units per style per color. So 2 styles in 2 colors each means 4 runs of 50 units minimum — 200 units total. We recommend combining everything into one shipment to save on freight. For first time orders we suggest starting with one style in one or two colors to keep things simple and get a clean first experience.',
   },
   {
-    question: 'I\'m just starting — is Stitch PK right for me?',
+    question: 'I am just starting out — is Stitch PK right for me?',
     answer:
-      'Yes, our 50 unit MOQ exists specifically for new brands. You get real, woven-label private label product without the 500+ unit minimums most factories require. Many of our best clients started with a 50-unit run to validate before scaling.',
+      'Absolutely. Our 50 unit MOQ exists specifically for new and emerging brands. You get real private label product — woven neck labels, custom hang tags, your branding throughout — without the 300–500 unit minimums most factories require. If you have a brand vision and a target customer, we can help you build the product.',
   },
 ];
 
