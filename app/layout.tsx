@@ -4,7 +4,7 @@ import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import WhatsAppFloat from '@/components/widgets/WhatsAppFloat';
-import ChatWidget from '@/components/widgets/ChatWidget';
+// import ChatWidget from '@/components/widgets/ChatWidget'; // re-enable when Groq API is set up
 
 const bebasNeue = Bebas_Neue({
   weight: '400',
@@ -71,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <Footer />
         <WhatsAppFloat />
-        <ChatWidget />
+        {/* <ChatWidget /> */}
       </body>
     </html>
   );
