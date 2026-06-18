@@ -91,6 +91,7 @@ export default function Footer() {
                 { label: 'About Us', href: '/about' },
                 { label: 'Why Pakistan', href: '/about#why-pakistan' },
                 { label: 'Contact', href: '/contact' },
+                { label: 'Terms & Conditions', href: '/terms' },
               ].map((l) => (
                 <li key={l.label}>
                   <Link href={l.href} className="text-[#8C6E58] hover:text-white transition-colors">

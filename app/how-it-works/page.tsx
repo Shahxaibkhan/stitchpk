@@ -83,6 +83,25 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
+      {/* QC callout */}
+      <section className="py-12 bg-[#F7F5F0]">
+        <div className="max-w-4xl mx-auto px-6">
+          <div className="border-l-4 border-[#B85C38] bg-white p-6 flex flex-col md:flex-row md:items-center gap-6">
+            <div className="text-[#B85C38] flex-shrink-0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
+                <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /><path d="m8 11 2 2 4-4" />
+              </svg>
+            </div>
+            <div>
+              <p className="text-[#2C1A0E] font-semibold text-sm mb-1">You see your goods before you pay the balance.</p>
+              <p className="text-[#6B6560] text-sm leading-relaxed">
+                Before every shipment we conduct a full AQL inspection and share a detailed photo and video report with you for approval. You review fit, measurements, stitching, labels, and packaging. Only once you approve the QC report do we request final payment — your goods never ship without your sign-off.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* What you provide vs what we handle */}
       <section className="py-20" style={{ backgroundColor: BROWN }}>
         <div className="max-w-7xl mx-auto px-6">
